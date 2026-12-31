@@ -1,0 +1,106 @@
+@font-face{font-family:"Black Han Sans";src:url(font.woff2) format("woff2");font-display:swap}
+:root{--red:#D8391F;--ink:#161616;--white:#fff;--soft:#5C5C5A;--line:#DEDEDB;--sheet:#F3F0E8;--display:"Black Han Sans","Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.display{font-family:var(--display);font-weight:400;letter-spacing:-.02em;line-height:1.08}
+[lang=en] .display{letter-spacing:-.01em}
+[lang=en] .step h1{font-size:clamp(52px,min(8vw,16vh),150px)}[lang=en] .step h2{font-size:clamp(38px,4.7vw,76px)}
+.display{text-wrap:balance}p,li{text-wrap:pretty}
+
+.top{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;padding:20px clamp(20px,5vw,72px)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font-family:var(--display);font-size:25px;line-height:1}
+.brand svg{height:27px;width:auto;display:block}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px;font-weight:600}
+.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* 스크롤 이야기. 스크립트가 없거나 움직임을 줄인 설정이면 그림이 있는 보통 글로 읽힌다. */
+.story{background:var(--red);color:#fff}
+.story .top{position:relative;z-index:9}
+.step{padding:48px clamp(20px,5vw,72px);display:grid;grid-template-columns:1fr minmax(0,300px);gap:40px;align-items:center}
+.step h1{font-size:clamp(58px,min(9vw,17vh),168px)}
+.step h2{font-size:clamp(42px,6vw,92px)}
+.step p{margin-top:22px;font-size:clamp(17px,1.5vw,21px);max-width:25em}
+.step .still{height:auto;border-radius:36px;border:6px solid var(--ink)}
+.stage{display:none}
+
+.live .story{height:900vh;position:relative}
+.live .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--red)}
+.live .pin .top{position:absolute;inset:0 0 auto}
+.live .white{position:absolute;inset:0;background:var(--white);clip-path:inset(0 0 100% 0)}
+.live .stage{display:block;position:absolute;inset:0}
+.live .step{position:absolute;z-index:5;left:clamp(20px,6vw,110px);top:50%;width:44vw;display:block;padding:0;opacity:0;transform:translateY(-50%);pointer-events:none}
+.live .step.hero{width:auto;opacity:1}
+.live .step .still{display:none}
+.live .step.ink,.live .crisp .top{color:var(--ink)}
+.live .step.hero{z-index:1}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.edges{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.edges path{fill:rgba(255,98,66,.12);stroke:#FF6242;stroke-width:3;stroke-linejoin:round}
+
+/* 아이폰. 안에는 실제 앱을 찍은 화면을 넣는다. */
+.phone{--w:min(36vh,370px);position:absolute;z-index:2;left:69%;top:54%;width:var(--w);aspect-ratio:1320/2868;margin-left:calc(var(--w)/-2);margin-top:calc(var(--w)*-1.086);background:#000;border-radius:calc(var(--w)*.15);box-shadow:0 0 0 calc(var(--w)*.026) #161616,0 0 0 calc(var(--w)*.032) #565654;overflow:hidden;will-change:transform}
+.shot{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}.shot.on{visibility:visible}
+.blank{position:absolute;opacity:0;background:var(--sheet);box-shadow:0 0 0 calc(var(--w)*.011) var(--sheet)}
+.blank[data-name=finder]{background:#A52A16;border-radius:calc(var(--w)*.045);box-shadow:none}
+.flash{position:absolute;inset:0;background:#fff;opacity:0}
+.fly{position:absolute;left:0;top:0;visibility:hidden;max-width:none;object-fit:cover;object-position:top;background:#fff;box-shadow:0 0 0 1px #DCD8CD}
+.dot{position:absolute;z-index:9;left:0;top:0;opacity:0}
+.dot{width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(22,22,22,.28);border:3px solid #fff}
+.hint{position:absolute;z-index:5;left:clamp(20px,6vw,110px);bottom:34px;font-weight:700;font-size:15px;display:none}.live .hint{display:block}
+
+/* 이런 걸 찍어 봤어요 */
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stay h2{font-size:clamp(42px,6vw,92px)}
+.hold{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:40px 5vw;align-items:center;padding:clamp(70px,10vw,140px) clamp(20px,6vw,110px)}
+.words p{margin-top:20px;color:var(--soft);max-width:26em}
+.names{list-style:none}
+.names button{appearance:none;background:none;border:0;color:#767673;font:400 clamp(34px,min(4.9vw,9.4vh),84px)/1.22 var(--display);cursor:pointer;text-align:left;letter-spacing:-.02em}
+.names button:hover{color:var(--ink)}.names button[aria-pressed=true]{color:var(--red)}
+.words .caption{font-size:15px}
+@media (min-width:821px){[lang=en] .names button{font-size:clamp(30px,min(3.9vw,9vh),68px);white-space:nowrap}}
+.pair{position:relative;aspect-ratio:1.12}
+.pair img{position:absolute}
+.pair .photo{left:0;top:0;height:86%;width:auto}
+.pair .scan{right:0;bottom:0;height:88%;width:auto;border:1px solid var(--line);box-shadow:-14px 14px 0 rgba(22,22,22,.14)}
+.live .real{height:620vh;position:relative}
+.live .hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding-top:0;padding-bottom:0}
+.live .desk{position:relative;height:min(78vh,820px)}
+.live .pair{position:absolute;inset:0;aspect-ratio:auto;will-change:transform}
+.live .pair .photo{height:auto}.live .pair .scan{left:0;top:0;right:auto;bottom:auto;transform-origin:0 0;will-change:transform}
+
+.stay{background:var(--ink);color:#fff;padding:clamp(80px,13vw,190px) clamp(20px,6vw,110px) 0;overflow:hidden}
+.stay .giant{display:block;width:min(100%,760px);margin-top:clamp(70px,10vw,150px);margin-bottom:-9%}
+footer{background:var(--ink);color:#B4B4B0;padding:26px clamp(20px,6vw,110px) 36px;font-size:14px;position:relative}
+footer a{margin-right:18px}
+
+/* 지원, 개인정보처리방침 */
+.lead{background:var(--red);color:#fff;padding-bottom:clamp(44px,7vw,96px)}
+.lead h1{font-size:clamp(46px,8vw,118px);padding:clamp(40px,7vw,100px) clamp(20px,5vw,72px) 0}
+.lead p{padding:16px clamp(20px,5vw,72px) 0;font-weight:600}
+.doc{padding:clamp(36px,5vw,72px) clamp(20px,5vw,72px) 110px;max-width:900px}
+.doc h2{font:400 27px/1.3 var(--display);margin:52px 0 10px}.doc h2:first-child{margin-top:0}
+.doc ul{padding-left:1.15em}.doc li{margin-top:6px}.doc p{margin-top:10px}
+.doc details{border-bottom:2px solid var(--ink)}.doc summary{cursor:pointer;font-weight:700;font-size:20px;padding:20px 44px 20px 0;list-style:none;position:relative}
+.doc summary::-webkit-details-marker{display:none}.doc summary::after{content:"";position:absolute;right:6px;top:29px;width:12px;height:12px;border:solid var(--red);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.doc details[open] summary::after{transform:translateY(6px) rotate(225deg)}.doc details p{margin:0 0 24px;max-width:38em}
+.button{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:99px;margin-top:8px}.button:hover{background:var(--red)}
+.note{color:var(--soft);font-size:15px}
+
+@media (max-width:820px){
+  .step{grid-template-columns:1fr}.step .still{max-width:240px}
+  .live .step{left:20px;right:20px;width:auto;top:82px;transform:none}
+  .live .step h2{font-size:clamp(34px,10.4vw,58px)}.live .step p{margin-top:10px;font-size:16px;max-width:none}
+  .live .step.hero h1{font-size:clamp(44px,15.4vw,104px)}
+  .phone{--w:min(31vh,66vw);left:50%;top:auto;bottom:22px;margin-top:0}
+  .live .hint{display:none}
+  [lang=en].live .step.hero h1{font-size:clamp(40px,12.4vw,86px)}
+  .top{gap:4px 14px}.top nav{gap:0 13px;font-size:14px}.brand{font-size:21px;gap:8px}.brand svg{height:23px}
+  .hold{grid-template-columns:minmax(0,1fr);gap:22px}.names{display:flex;flex-wrap:wrap;gap:0 18px}.names button{font-size:clamp(27px,8.2vw,40px)}
+  .live .hold{grid-template-rows:auto minmax(0,1fr);padding:30px 20px 26px;align-items:start}.live .desk{height:100%}
+  .live .words .caption{display:none}
+}
+@media (max-width:820px) and (max-height:720px){.live .step:not(.hero) p{display:none}.live .step.hero p{font-size:15px}}
